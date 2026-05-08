@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HappyPaws — Plan de Lanzamiento</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gw-fucsia: #FF0F7B;
+    --gw-fucsia-dark: #D4006A;
+    --gw-fucsia-light: #FF69B4;
+    --gw-fucsia-ultra: #FFD6E8;
+    --gw-white: #FFFFFF;
+    --gw-gray-bg: #F5F5F5;
+    --gw-gray-text: #333333;
+    --gw-gray-soft: #888888;
+    --gw-black: #000000;
+    --gw-radius: 14px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: #1a1a1a;
+    color: var(--gw-gray-text);
+  }
+
+  .deck {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* ======= SLIDE BASE ======= */
+  .slide {
+    width: 100%;
+    min-height: 580px;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 52px 56px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.35);
+  }
+
+  /* ======= LOGO ======= */
+  .logo-white { position: absolute; bottom: 28px; right: 36px; opacity: 0.95; }
+  .logo-fucsia { position: absolute; bottom: 28px; right: 36px; opacity: 0.95; }
+
+  /* ======= DECORATIVO ANGULAR ======= */
+  .deco-right {
+    position: absolute;
+    right: 0; top: 0;
+    width: 220px; height: 100%;
+    pointer-events: none;
+  }
+
+  /* ======= SLIDE 1 — COVER ======= */
+  .slide-cover {
+    background: var(--gw-white);
+  }
+  .slide-cover .cover-inner {
+    border: 2.5px solid #e0e0e0;
+    border-radius: 14px;
+    flex: 1;
+    padding: 48px 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide-cover .cover-inner .deco-corner {
+    position: absolute;
+    right: -2px; top: -2px;
+    width: 200px; height: 100%;
+  }
+  .cover-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gw-fucsia);
+    margin-bottom: 18px;
+  }
+  .cover-title-doc {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gw-gray-text);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .cover-title-main {
+    font-size: 62px;
+    font-weight: 900;
+    color: var(--gw-black);
+    line-height: 1.0;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .cover-sub {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gw-gray-soft);
+    max-width: 420px;
+    line-height: 1.6;
+  }
+  .cover-client {
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .cover-client-dot {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--gw-fucsia);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .cover-client-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--gw-black);
+  }
+  .cover-client-label {
+    font-size: 11px;
+    color: var(--gw-gray-soft);
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+
+  /* ======= SLIDE SECCION ======= */
+  .slide-section {
+    background: var(--gw-fucsia);
+    min-height: 340px;
+  }
+  .slide-section .sec-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 20px;
+  }
+  .slide-section .sec-number {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+  .slide-section .sec-title {
+    font-size: 58px;
+    font-weight: 900;
+    color: var(--gw-white);
+    text-transform: uppercase;
+    line-height: 1.05;
+    max-width: 600px;
+  }
+  .slide-section .sec-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 500;
+    margin-top: 16px;
+  }
+
+  /* ======= SLIDE CONTENIDO ======= */
+  .slide-content {
+    background: var(--gw-white);
+  }
+  .slide-content.gray-bg {
+    background: var(--gw-gray-bg);
+  }
+  .content-header {
+    background: var(--gw-fucsia);
+    margin: -52px -56px 36px -56px;
+    padding: 22px 56px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .content-header h2 {
+    font-size: 13px;
+    font-weight: 800;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  .content-header .ch-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 500;
+    margin-left: auto;
+  }
+
+  /* ======= KPI CARDS ======= */
+  .kpi-grid {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .kpi-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .kpi-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .kpi-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+  .kpi-card {
+    background: var(--gw-fucsia);
+    border-radius: var(--gw-radius);
+    padding: 22px 20px;
+    color: white;
+  }
+  .kpi-card.light {
+    background: var(--gw-white);
+    border: 2px solid #e8e8e8;
+    color: var(--gw-gray-text);
+  }
+  .kpi-card.accent {
+    background: var(--gw-fucsia-ultra);
+    border: 2px solid var(--gw-fucsia);
+    color: var(--gw-gray-text);
+  }
+  .kpi-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 8px;
+  }
+  .kpi-value {
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    opacity: 0.7;
+    font-weight: 500;
+  }
+
+  /* ======= TABLA ======= */
+  .gw-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .gw-table thead tr {
+    background: var(--gw-fucsia);
+    color: white;
+  }
+  .gw-table thead th {
+    padding: 12px 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 11px;
+    text-align: left;
+  }
+  .gw-table tbody tr:nth-child(odd) { background: var(--gw-gray-bg); }
+  .gw-table tbody tr:nth-child(even) { background: white; }
+  .gw-table tbody td {
+    padding: 11px 16px;
+    font-weight: 500;
+    border-bottom: 1px solid #eee;
+  }
+  .gw-table tbody tr.total-row {
+    background: var(--gw-fucsia-ultra) !important;
+    font-weight: 800;
+  }
+  .gw-table tbody tr.total-row td {
+    color: var(--gw-fucsia-dark);
+    font-size: 14px;
+    border-bottom: none;
+  }
+
+  /* ======= INSIGHT BULLETS ======= */
+  .insight-list { display: flex; flex-direction: column; gap: 12px; }
+  .insight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--gw-gray-text);
+    font-weight: 500;
+  }
+  .insight-dot {
+    width: 10px; height: 10px;
+    min-width: 10px;
+    background: var(--gw-fucsia);
+    border-radius: 2px;
+    margin-top: 5px;
+  }
+  .insight-item strong { color: var(--gw-fucsia-dark); }
+
+  /* ======= BADGES ======= */
+  .badge {
+    display: inline-block;
+    background: var(--gw-fucsia);
+    color: white;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .badge.light {
+    background: var(--gw-fucsia-ultra);
+    color: var(--gw-fucsia-dark);
+  }
+  .badge.dark {
+    background: var(--gw-gray-text);
+    color: white;
+  }
+
+  /* ======= 2-COL LAYOUT ======= */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+
+  /* ======= SCENARIO CARD ======= */
+  .scenario-card {
+    background: white;
+    border-radius: var(--gw-radius);
+    border: 2px solid #e8e8e8;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .scenario-card.featured {
+    border-color: var(--gw-fucsia);
+    box-shadow: 0 4px 24px rgba(255,15,123,0.18);
+  }
+  .scenario-header {
+    background: var(--gw-gray-bg);
+    padding: 20px 22px;
+    border-bottom: 2px solid #e8e8e8;
+  }
+  .scenario-card.featured .scenario-header {
+    background: var(--gw-fucsia);
+    border-bottom-color: var(--gw-fucsia-dark);
+  }
+  .scenario-card.featured .scenario-header * { color: white !important; }
+  .scenario-name {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gw-gray-soft);
+    margin-bottom: 4px;
+  }
+  .scenario-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--gw-black);
+  }
+  .scenario-budget {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gw-fucsia);
+    margin-top: 4px;
+  }
+  .scenario-card.featured .scenario-budget { color: white; }
+  .scenario-body { padding: 20px 22px; flex: 1; }
+  .scenario-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 12px;
+  }
+  .scenario-row:last-child { border-bottom: none; }
+  .scenario-row .sr-label { color: var(--gw-gray-soft); font-weight: 500; }
+  .scenario-row .sr-val { font-weight: 700; color: var(--gw-gray-text); }
+  .scenario-row .sr-val.accent { color: var(--gw-fucsia); }
+
+  /* ======= CHANNEL CARD ======= */
+  .channel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .channel-card {
+    background: white;
+    border: 2px solid #eee;
+    border-radius: var(--gw-radius);
+    padding: 18px 20px;
+  }
+  .channel-icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  .channel-name {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gw-black);
+    margin-bottom: 6px;
+  }
+  .channel-desc {
+    font-size: 12px;
+    color: var(--gw-gray-soft);
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  /* ======= ZONA ======= */
+  .zona-box {
+    background: linear-gradient(135deg, var(--gw-fucsia-ultra) 0%, #fff 100%);
+    border: 2px solid var(--gw-fucsia-light);
+    border-radius: var(--gw-radius);
+    padding: 24px 28px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .zona-icon { font-size: 36px; }
+  .zona-content h3 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--gw-fucsia-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .zona-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+  /* ======= TIMELINE ======= */
+  .timeline { display: flex; gap: 0; }
+  .tl-step {
+    flex: 1;
+    position: relative;
+    padding: 0 8px;
+  }
+  .tl-step::after {
+    content: '';
+    position: absolute;
+    top: 20px; right: -8px;
+    width: 16px; height: 2px;
+    background: var(--gw-fucsia);
+    z-index: 1;
+  }
+  .tl-step:last-child::after { display: none; }
+  .tl-dot {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--gw-fucsia);
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+  .tl-title {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gw-black);
+    margin-bottom: 6px;
+  }
+  .tl-desc {
+    font-size: 11px;
+    color: var(--gw-gray-soft);
+    line-height: 1.5;
+  }
+
+  /* ======= DIVIDER ======= */
+  .divider {
+    height: 2px;
+    background: linear-gradient(90deg, var(--gw-fucsia) 0%, var(--gw-fucsia-light) 50%, transparent 100%);
+    margin: 24px 0;
+    border-radius: 999px;
+  }
+
+  /* ======= INVESTOR SECTION ======= */
+  .investor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .investor-card {
+    background: var(--gw-gray-bg);
+    border-radius: var(--gw-radius);
+    padding: 22px 24px;
+    border-left: 4px solid var(--gw-fucsia);
+  }
+  .investor-card h4 {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gw-fucsia-dark);
+    margin-bottom: 10px;
+  }
+  .investor-card p {
+    font-size: 12.5px;
+    color: var(--gw-gray-text);
+    line-height: 1.6;
+  }
+
+  /* ======= PMF SECTION ======= */
+  .pmf-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .pmf-card {
+    background: white;
+    border-radius: var(--gw-radius);
+    padding: 18px;
+    border: 2px solid #eee;
+    text-align: center;
+  }
+  .pmf-metric {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gw-fucsia);
+    margin-bottom: 6px;
+  }
+  .pmf-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gw-gray-soft);
+    margin-bottom: 6px;
+  }
+  .pmf-desc {
+    font-size: 11px;
+    color: var(--gw-gray-soft);
+    line-height: 1.4;
+  }
+
+  /* ======= CLOSING ======= */
+  .slide-closing {
+    background: var(--gw-fucsia);
+    min-height: 360px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .slide-closing h2 {
+    font-size: 56px;
+    font-weight: 900;
+    color: white;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .slide-closing p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 500;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* ======= PAGE COUNTER ======= */
+  .slide-num {
+    position: absolute;
+    bottom: 28px;
+    left: 56px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gw-gray-soft);
+    letter-spacing: 1px;
+  }
+  .slide-section .slide-num,
+  .slide-closing .slide-num {
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* Highlight text */
+  .hl { color: var(--gw-fucsia); }
+  .hl-dark { color: var(--gw-fucsia-dark); font-weight: 700; }
+
+  /* Section subtitle inside content slides */
+  .section-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gw-fucsia);
+    margin-bottom: 8px;
+  }
+  .section-h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--gw-black);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  /* Tag pill */
+  .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--gw-fucsia);
+    color: white;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .pill.soft {
+    background: var(--gw-fucsia-ultra);
+    color: var(--gw-fucsia-dark);
+  }
+
+  /* Wide table wrapper */
+  .table-wrap { border-radius: var(--gw-radius); overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- ===== SLIDE 1 — COVER ===== -->
+  <div class="slide slide-cover">
+    <div class="cover-inner">
+      <!-- Deco angular SVG -->
+      <svg class="deco-corner" viewBox="0 0 200 580" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <polygon points="200,0 200,580 60,580 140,0" fill="#FF0F7B" opacity="0.12"/>
+        <polygon points="200,0 200,580 110,580 180,0" fill="#FF0F7B" opacity="0.18"/>
+        <polygon points="200,0 200,580 155,580 200,50" fill="#FF0F7B" opacity="0.7"/>
+        <line x1="135" y1="0" x2="90" y2="580" stroke="#FF69B4" stroke-width="1.5" opacity="0.5"/>
+      </svg>
+
+      <img src="data:image/png;base64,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" style="height:38px;width:auto;object-fit:contain;filter:invert(1);margin-bottom:24px;" alt="HappyPaws">
+      <div class="cover-tag">Growthing Marketing Consultancy</div>
+      <div class="cover-title-doc">Plan de Lanzamiento</div>
+      <div class="cover-title-main">Happy<span class="hl">Paws</span></div>
+      <div class="cover-sub">Estrategia de captación de veterinarios y tutores — Go-to-market de la app</div>
+
+      <div class="cover-client">
+        <div class="cover-client-dot">🐾</div>
+        <div>
+          <div class="cover-client-name">HappyPaws App</div>
+          <div class="cover-client-label">Mayo 2026 · Confidencial</div>
+        </div>
+      </div>
+
+      <!-- Logo Growthing fucsia -->
+      <svg style="position:absolute;bottom:24px;right:32px;" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48.42 48.46" fill="none">
+  <path d="M0 0.00770994L0 48.4608L48.4223 48.4493L48.4107 0L0 0.00770994ZM43.5766 4.66837L9.00136 17.4515L20.3966 22.4976L4.83028 37.4395L4.85726 4.86497L43.5766 4.66837ZM43.5496 43.4687H11.2565L11.2719 43.4609L26.0326 27.9524L31.0788 39.3477L43.7154 4.811L43.5496 43.4687Z" fill="#FF0F7B"/>
+</svg>
+    </div>
+    <div class="slide-num">01</div>
+  </div>
+
+  <!-- ===== SLIDE 2 — CONTEXTO ===== -->
+  <div class="slide slide-content">
+    <div class="content-header">
+      <h2>Contexto del Lanzamiento</h2>
+      <span class="ch-sub">Mayo 2026</span>
+    </div>
+    <div class="section-eyebrow">¿Dónde estamos?</div>
+    <div class="section-h3">La App está lista. Ahora viene la tracción.</div>
+    <div class="two-col" style="align-items:start; gap:36px;">
+      <div class="insight-list">
+        <div class="insight-item"><div class="insight-dot"></div><span>El MVP de HappyPaws está desarrollado y listo para operar. El stack tecnológico (Firebase, App iOS/Android, landing page) está funcional.</span></div>
+        <div class="insight-item"><div class="insight-dot"></div><span><strong>Ya contamos con una base inicial de ~100 veterinarios interesados</strong> — un punto de partida real para la oferta de la plataforma.</span></div>
+        <div class="insight-item"><div class="insight-dot"></div><span>El objetivo ahora es uno solo: conseguir las primeras descargas, los primeros veterinarios activos y los primeros turnos completados.</span></div>
+        <div class="insight-item"><div class="insight-dot"></div><span>La estrategia empieza con <strong>un mes de testeo en una zona geográfica controlada</strong> para validar el product-market fit antes de escalar.</span></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="kpi-card" style="background:#fff; border:2px solid var(--gw-fucsia-ultra);">
+          <div class="kpi-label" style="color:var(--gw-fucsia);">Veterinarios pre-registrados</div>
+          <div class="kpi-value" style="color:var(--gw-fucsia-dark);">~100</div>
+          <div class="kpi-sub" style="color:var(--gw-gray-soft);">Base inicial a confirmar y geolocalizar</div>
+        </div>
+        <div class="kpi-card" style="background:var(--gw-gray-bg); border:2px solid #ddd;">
+          <div class="kpi-label" style="color:var(--gw-gray-soft);">Mercado objetivo inicial</div>
+          <div class="kpi-value" style="color:var(--gw-gray-text); font-size:18px;">CABA + GBA Norte</div>
+          <div class="kpi-sub" style="color:var(--gw-gray-soft);">Palermo · Belgrano · Recoleta · Núñez</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Recomendación</div>
+          <div class="kpi-value" style="font-size:18px;line-height:1.3;">Pensar la inversión a 6 meses</div>
+          <div class="kpi-sub">El modelo necesita tiempo para generar tracción real y datos de PMF</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-num">02</div>
+    <!-- Logo -->
+    <svg style="position:absolute;bottom:24px;right:32px;" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48.42 48.46" fill="none">
+  <path d="M0 0.00770994L0 48.4608L48.4223 48.4493L48.4107 0L0 0.00770994ZM43.5766 4.66837L9.00136 17.4515L20.3966 22.4976L4.83028 37.4395L4.85726 4.86497L43.5766 4.66837ZM43.5496 43.4687H11.2565L11.2719 43.4609L26.0326 27.9524L31.0788 39.3477L43.7154 4.811L43.5496 43.4687Z" fill="#FF0F7B"/>
+</svg>
+  </div>
+
+  <!-- ===== SLIDE 3 — PRINCIPIO ESTRATÉGICO ===== -->
+  <div class="slide slide-section">
+    <svg class="deco-right" viewBox="0 0 220 580" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <polygon points="220,0 220,580 80,580 160,0" fill="rgba(255,255,255,0.07)"/>
+      <polygon points="220,0 220,580 130,580 200,0" fill="rgba(255,255,255,0.1)"/>
+      <polygon points="220,0 220,580 175,580 220,50" fill="rgba(255,255,255,0.15)"/>
+      <line x1="150" y1="0" x2="105" y2="580" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+    </svg>
+    <div class="sec-number">ESTRATEGIA</div>
+    <div class="sec-title">Primero<br>la oferta,<br>después la<br>demanda.</div>
+    <div class="sec-sub">Sin veterinarios disponibles, no hay sentido en traer tutores.<br>La captación B2B lidera la fase inicial.</div>
+    <svg style="position:absolute;bottom:24px;right:32px;" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48.42 48.46" fill="none">
+  <path d="M0 0.00770994L0 48.4608L48.4223 48.4493L48.4107 0L0 0.00770994ZM43.5766 4.66837L9.00136 17.4515L20.3966 22.4976L4.83028 37.4395L4.85726 4.86497L43.5766 4.66837ZM43.5496 43.4687H11.2565L11.2719 43.4609L26.0326 27.9524L31.0788 39.3477L43.7154 4.811L43.5496 43.4687Z" fill="white"/>
+</svg>
+    <div class="slide-num">03</div>
+  </div>
+
+  <!-- ===== SLIDE 4 — ZONA DE TESTEO ===== -->
+  <div class="slide slide-content">
+    <div class="content-header">
+      <h2>Zona de Testeo — Mes 1 y 2</h2>
+      <span class="ch-sub">Product-Market Fit</span>
+    </div>
+    <div class="zona-box" style="margin-bottom:24px;">
+      <div class="zona-icon">📍</div>
+      <div class="zona-content">
+        <h3>¿Por qué empezar en una zona específica de CABA?</h3>
+        <p style="font-size:13px; color:var(--gw-gray-text); line-height:1.6; font-weight:500;">Arrancar en toda Argentina dispersa el presupuesto, dificulta medir resultados y complica la logística de los veterinarios. Concentrarse permite dominar una zona, conseguir reseñas reales y ajustar antes de escalar.</p>
+        <div class="zona-tags">
+          <span class="pill">Palermo</span>
+          <span class="pill">Belgrano</span>
+          <span class="pill soft">E2: Núñez · Recoleta · Las Cañitas</span>
+          <span class="pill soft">E3: CABA completa · GBA Norte</span>
+        </div>
+      </div>
+    </div>
+    <div class="kpi-grid cols-4">
+      <div class="kpi-card accent">
+        <div class="kpi-label" style="color:var(--gw-fucsia-dark);">Hogares con mascota</div>
+        <div class="kpi-value" style="color:var(--gw-fucsia-dark);">Alta densidad</div>
+        <div class="kpi-sub" style="color:var(--gw-fucsia-dark);">Palermo / Belgrano NSE medio-alto</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Usuarios activos en zona</div>
+        <div class="kpi-value">Instagram<br>Google</div>
+        <div class="kpi-sub">Mayor volumen de búsquedas por zona</div>
+      </div>
+      <div class="kpi-card light">
+        <div class="kpi-label">Veterinarios en zona</div>
+        <div class="kpi-value" style="color:var(--gw-fucsia); font-size:22px;">Alta movilidad</div>
+        <div class="kpi-sub">Vets independientes con posibilidad de hacer domicilios</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Objetivo mes 1-2</div>
+        <div class="kpi-value">PMF</div>
+        <div class="kpi-sub">Validar el flujo completo: reserva → consulta → retención</div>
+      </div>
+    </div>
+    <svg style="position:absolute;bottom:24px;right:32px;" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48.42 48.46" fill="none">
+  <path d="M0 0.00770994L0 48.4608L48.4223 48.4493L48.4107 0L0 0.00770994ZM43.5766 4.66837L9.00136 17.4515L20.3966 22.4976L4.83028 37.4395L4.85726 4.86497L43.5766 4.66837ZM43.5496 43.4687H11.2565L11.2719 43.4609L26.0326 27.9524L31.0788 39.3477L43.7154 4.811L43.5496 43.4687Z" fill="#FF0F7B"/>
+</svg>
+    <div class="slide-num">04</div>
+  </div>
+
+  <!-- ===== SLIDE 5 — CANALES ===== -->
+  <div class="slide slide-content gray-bg">
+    <div class="content-header">
+      <h2>Canales de Inversión</h2>
+      <span class="ch-sub">Dónde vamos a publicitar</span>
+    </div>
+    <div class="channel-grid">
+      <div class="channel-card">
+        <div class="channel-icon">📱</div>
+        <div class="channel-name">Social Ads — Meta</div>
+        <div class="channel-desc">Instagram y Facebook. Captación B2C (tutores) y B2B (veterinarios). Reels, Stories, carrusel. Segmentación por zona, intereses y comportamiento.</div>
+      </div>
+      <div class="channel-card">
+        <div class="channel-icon">🔍</div>
+        <div class="channel-name">Google Ads</div>
+        <div class="channel-desc">Search de alta intención ("veterinario a domicilio CABA") + PMax para escalar volumen de turnos en forma omnicanal.</div>
+      </div>
+      <div class="channel-card">
+        <div class="channel-icon">📰</div>
+        <div class="channel-name">Publinotas</div>
+        <div class="channel-desc">Artículos patrocinados en Infobae, TN, La Nación, Cronista. Formato editorial, no banner. Autoridad de marca, SEO y PR de lanzamiento.</div>
+      </div>
+      <div class="channel-card">
+        <div class="channel-icon">🎥</div>
+        <div class="channel-name">Influencers</div>
+        <div class="channel-desc">Micro e intermedios (10K–200K): cuentas de mascotas, veterinarios con comunidad, familias con animales. Fee fijo + código de referido.</div>
+      </div>
+      <div class="channel-card">
+        <div class="channel-icon">🧠</div>
+        <div class="channel-name">Campaña Concientización</div>
+        <div class="channel-desc">"¿Cuándo fue la última vez que tu mascota fue al veterinario?" — Activar la culpa positiva. Ideal para Meta Ads y contenido viral orgánico.</div>
+      </div>
+      <div class="channel-card">
+        <div class="channel-icon">💼</div>
+        <div class="channel-name">LinkedIn Orgánico</div>
+        <div class="channel-desc">Publicaciones orientadas a veterinarios independientes para sumarlos a la plataforma. Sin pauta — alcance orgánico por contenido de valor y comunidad profesional.</div>
+      </div>
+    </div>
+    <svg style="position:absolute;bottom:24px;right:32px;" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48.42 48.46" fill="none">
+  <path d="M0 0.00770994L0 48.4608L48.4223 48.4493L48.4107 0L0 0.00770994ZM43.5766 4.66837L9.00136 17.4515L20.3966 22.4976L4.83028 37.4395L4.85726 4.86497L43.5766 4.66837ZM43.5496 43.4687H11.2565L11.2719 43.4609L26.0326 27.9524L31.0788 39.3477L43.7154 4.811L43.5496 43.4687Z" fill="#FF0F7B"/>
+</svg>
+    <div class="slide-num">05</div>
+  </div>
+
+  <!-- ===== SLIDE 6 — SECCION ESCENARIOS ===== -->
+  <div class="slide slide-section" style="min-height:320px;">
+    <svg class="deco-right" viewBox="0 0 220 320" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <polygon points="220,0 220,320 80,320 160,0" fill="rgba(255,255,255,0.07)"/>
+      <polygon points="220,0 220,320 130,320 200,0" fill="rgba(255,255,255,0.1)"/>
+      <polygon points="220,0 220,320 175,320 220,50" fill="rgba(255,255,255,0.15)"/>
+    </svg>
+    <div class="sec-number">ESCENARIOS DE INVERSIÓN</div>
+    <div class="sec-title">3 Niveles.<br>1 Objetivo.</div>
+    <div class="sec-sub">Validar, escalar y dominar el mercado de veterinarios a domicilio en Argentina.</div>
+    <svg style="position:absolute;bottom:24px;right:32px;" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48.42 48.46" fill="none">
+  <path d="M0 0.00770994L0 48.4608L48.4223 48.4493L48.4107 0L0 0.00770994ZM43.5766 4.66837L9.00136 17.4515L20.3966 22.4976L4.83028 37.4395L4.85726 4.86497L43.5766 4.66837ZM43.5496 43.4687H11.2565L11.2719 43.4609L26.0326 27.9524L31.0788 39.3477L43.7154 4.811L43.5496 43.4687Z" fill="white"/>
+</svg>
+    <div class="slide-num">06</div>
+  </div>
+
+  <!-- ===== SLIDE 7 — ESCENARIO 1 ===== -->
+  <div class="slide slide-content">
+    <div class="content-header">
+      <h2>Escenario 1 — Testeo PMF</h2>
+      <span class="ch-sub">Evaluación y testeo · Palermo &amp; Belgrano</span>
+    </div>
+    <div class="two-col" style="gap:32px; align-items:start;">
+      <div>
+        <div class="kpi-grid cols-2" style="margin-bottom:20px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Inversión mensual</div>
+            <div class="kpi-value">USD 1.500</div>
+            <div class="kpi-sub">Se recomienda sostener 6 meses</div>
+          </div>
+          <div class="kpi-card light">
+            <div class="kpi-label">Zona</div>
+            <div class="kpi-value" style="color:var(--gw-fucsia); font-size:18px;">Palermo · Belgrano</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="gw-table">
+            <thead>
+              <tr><th>Canal</th><th>Inversión / mes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Meta Ads — B2C (tutores)</td><td><strong>USD 600</strong></td></tr>
+              <tr><td>Meta Ads — B2B (veterinarios)</td><td><strong>USD 400</strong></td></tr>
+              <tr><td>Google Ads Search</td><td><strong>USD 500</strong></td></tr>
+              <tr class="total-row"><td>TOTAL MENSUAL</td><td>USD 1.500</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--gw-fucsia); margin-bottom:12px;">Objetivos por mes</div>
+        <div class="kpi-grid cols-2" style="margin-bottom:16px;">
+          <div class="kpi-card light"><div class="kpi-label">Vets activos</div><div class="kpi-value" style="color:var(--gw-fucsia);">8–15</div></div>
+          <div class="kpi-card light"><div class="kpi-label">Descargas</div><div class="kpi-value" style="color:var(--gw-fucsia);">125–166</div></div>
+          <div class="kpi-card light"><div class="kpi-label">Consultas completadas</div><div class="kpi-value" style="color:var(--gw-fucsia);">15–30</div></div>
+          <div class="kpi-card light"><div class="kpi-label">CAC estimado</div><div class="kpi-value" style="color:var(--gw-fucsia);">USD 9–12</div></div>
+        </div>
+        <div class="insight-list">
+          <div class="insight-item"><div class="insight-dot"></div><span>Aprovechar la base de <strong>~100 veterinarios pre-registrados</strong> para geolocalizar y activar los de Palermo y Belgrano.</span></div>
+          <div class="insight-item"><div class="insight-dot"></div><span>KPI clave: <strong>% de conversión de registro a primera consulta</strong> agendada.</span></div>
+          <div class="insight-item"><div class="insight-dot"></div><span>Objetivo del testeo: <strong>reseñas reales, NPS > 50 y retención a 30 días > 30%.</strong></span></div>
+        </div>
+      </div>
+    </div>
+    <svg style="position:absolute;bottom:24px;right:32px;" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48.42 48.46" fill="none">
+  <path d="M0 0.00770994L0 48.4608L48.4223 48.4493L48.4107 0L0 0.00770994ZM43.5766 4.66837L9.00136 17.4515L20.3966 22.4976L4.83028 37.4395L4.85726 4.86497L43.5766 4.66837ZM43.5496 43.4687H11.2565L11.2719 43.4609L26.0326 27.9524L31.0788 39.3477L43.7154 4.811L43.5496 43.4687Z" fill="#FF0F7B"/>
+</svg>
+    <div class="slide-num">07</div>
+  </div>
+
+  <!-- ===== SLIDE 8 — ESCENARIO 2 ===== -->
+  <div class="slide slide-content gray-bg">
+    <div class="content-header">
+      <h2>Escenario 2 — Lanzamiento Zona</h2>
+      <span class="ch-sub">Escalar con datos · Palermo · Belgrano · Núñez · Recoleta</span>
+    </div>
+    <div class="two-col" style="gap:32px; align-items:start;">
+      <div>
+        <div class="kpi-grid cols-2" style="margin-bottom:20px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Inversión mensual</div>
+            <div class="kpi-value">USD 2.500</div>
+            <div class="kpi-sub">Se recomienda sostener 6 meses</div>
+          </div>
+          <div class="kpi-card light">
+            <div class="kpi-label">Zona</div>
+            <div class="kpi-value" style="color:var(--gw-fucsia); font-size:16px;">Palermo · Belgrano · Núñez · Recoleta</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="gw-table">
+            <thead>
+              <tr><th>Canal</th><th>Inversión / mes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Meta Ads — B2C (tutores)</td><td><strong>USD 700</strong></td></tr>
+              <tr><td>Meta Ads — B2B (veterinarios)</td><td><strong>USD 400</strong></td></tr>
+              <tr><td>Google Ads Search</td><td><strong>USD 600</strong></td></tr>
+              <tr><td>Influencers micro (1-2 perfiles)</td><td><strong>USD 500</strong></td></tr>
+              <tr><td>Publinota (1 artículo)</td><td><strong>USD 300</strong></td></tr>
+              <tr class="total-row"><td>TOTAL MENSUAL</td><td>USD 2.500</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--gw-fucsia); margin-bottom:12px;">Objetivos por mes</div>
+        <div class="kpi-grid cols-2" style="margin-bottom:16px;">
+          <div class="kpi-card"><div class="kpi-label">Vets activos</div><div class="kpi-value">15–25</div></div>
+          <div class="kpi-card"><div class="kpi-label">Descargas</div><div class="kpi-value">208–277</div></div>
+          <div class="kpi-card"><div class="kpi-label">Consultas completadas</div><div class="kpi-value">30–50</div></div>
+          <div class="kpi-card"><div class="kpi-label">CAC estimado</div><div class="kpi-value">USD 9–12</div></div>
+        </div>
+        <div class="insight-list">
+          <div class="insight-item"><div class="insight-dot"></div><span>Lanzar campaña de <strong>concientización preventiva</strong> en Meta: "¿Cuándo revisaste a tu mascota por última vez?"</span></div>
+          <div class="insight-item"><div class="insight-dot"></div><span>Optimizar campañas con los aprendizajes del Escenario 1 para mejorar el CAC y la tasa de conversión.</span></div>
+          <div class="insight-item"><div class="insight-dot"></div><span>Activar <strong>programa de referidos</strong> dentro de la app: tutor invita tutor.</span></div>
+        </div>
+      </div>
+    </div>
+    <svg style="position:absolute;bottom:24px;right:32px;" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48.42 48.46" fill="none">
+  <path d="M0 0.00770994L0 48.4608L48.4223 48.4493L48.4107 0L0 0.00770994ZM43.5766 4.66837L9.00136 17.4515L20.3966 22.4976L4.83028 37.4395L4.85726 4.86497L43.5766 4.66837ZM43.5496 43.4687H11.2565L11.2719 43.4609L26.0326 27.9524L31.0788 39.3477L43.7154 4.811L43.5496 43.4687Z" fill="#FF0F7B"/>
+</svg>
+    <div class="slide-num">08</div>
+  </div>
+
+  <!-- ===== SLIDE 9 — ESCENARIO 3 ===== -->
+  <div class="slide slide-content">
+    <div class="content-header">
+      <h2>Escenario 3 — Expansión CABA</h2>
+      <span class="ch-sub">Escalar a CABA completa + GBA Norte</span>
+    </div>
+    <div class="two-col" style="gap:32px; align-items:start;">
+      <div>
+        <div class="kpi-grid cols-2" style="margin-bottom:20px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Inversión mensual</div>
+            <div class="kpi-value">USD 5.000</div>
+            <div class="kpi-sub">Se recomienda sostener 6 meses</div>
+          </div>
+          <div class="kpi-card light">
+            <div class="kpi-label">Zona</div>
+            <div class="kpi-value" style="color:var(--gw-fucsia); font-size:16px;">CABA completa + GBA Norte (Tigre · San Isidro · Vicente López)</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="gw-table">
+            <thead>
+              <tr><th>Canal</th><th>Inversión / mes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Meta Ads — B2C (tutores)</td><td><strong>USD 1.400</strong></td></tr>
+              <tr><td>Meta Ads — B2B (veterinarios)</td><td><strong>USD 800</strong></td></tr>
+              <tr><td>Google Ads Search + PMax</td><td><strong>USD 1.000</strong></td></tr>
+              <tr><td>Influencers micro (2-3 perfiles)</td><td><strong>USD 1.000</strong></td></tr>
+              <tr><td>Publinota (1 artículo lanzamiento)</td><td><strong>USD 800</strong></td></tr>
+              <tr class="total-row"><td>TOTAL MENSUAL</td><td>USD 5.000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--gw-fucsia); margin-bottom:12px;">Objetivos por mes</div>
+        <div class="kpi-grid cols-2" style="margin-bottom:16px;">
+          <div class="kpi-card"><div class="kpi-label">Vets activos</div><div class="kpi-value">25–45</div></div>
+          <div class="kpi-card"><div class="kpi-label">Descargas</div><div class="kpi-value">416–555</div></div>
+          <div class="kpi-card"><div class="kpi-label">Consultas completadas</div><div class="kpi-value">60–100</div></div>
+          <div class="kpi-card"><div class="kpi-label">CAC estimado</div><div class="kpi-value">USD 9–12</div></div>
+        </div>
+        <div class="insight-list">
+          <div class="insight-item"><div class="insight-dot"></div><span><strong>Programa de vets embajadores:</strong> los más activos de Palermo y Belgrano se convierten en referentes para la expansión a nuevas zonas.</span></div>
+          <div class="insight-item"><div class="insight-dot"></div><span><strong>Programa de vets embajadores:</strong> los 10 más activos de la plataforma se convierten en referentes de marca.</span></div>
+          <div class="insight-item"><div class="insight-dot"></div><span>Participación en <strong>ferias del rubro:</strong> Expo Mascotas, eventos veterinarios, Demo Days startups.</span></div>
+        </div>
+      </div>
+    </div>
+    <svg style="position:absolute;bottom:24px;right:32px;" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48.42 48.46" fill="none">
+  <path d="M0 0.00770994L0 48.4608L48.4223 48.4493L48.4107 0L0 0.00770994ZM43.5766 4.66837L9.00136 17.4515L20.3966 22.4976L4.83028 37.4395L4.85726 4.86497L43.5766 4.66837ZM43.5496 43.4687H11.2565L11.2719 43.4609L26.0326 27.9524L31.0788 39.3477L43.7154 4.811L43.5496 43.4687Z" fill="#FF0F7B"/>
+</svg>
+    <div class="slide-num">09</div>
+  </div>
+
+  <!-- ===== SLIDE 10 — COMPARATIVO ===== -->
+  <div class="slide slide-content gray-bg">
+    <div class="content-header">
+      <h2>Elegí tu Escenario</h2>
+      <span class="ch-sub">Elegí el nivel de inversión mensual — se recomienda pensar a 6 meses</span>
+    </div>
+    <p style="font-size:13px;color:var(--gw-gray-soft);font-weight:500;margin-bottom:20px;">Los tres escenarios son opciones independientes. El cliente elige uno según su capacidad de inversión mensual. <strong>Se recomienda pensarlos a 6 meses mínimo</strong> para generar tracción real, acumular datos y optimizar el modelo.</p>
+    <div class="table-wrap">
+      <table class="gw-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>🧪 Escenario 1 — Testeo PMF</th>
+            <th>🚀 Escenario 2 — Lanzamiento Zona</th>
+            <th>⚡ Escenario 3 — Expansión CABA</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Inversión mensual</strong></td><td>USD 1.500</td><td>USD 2.500</td><td>USD 5.000</td></tr>
+          <tr><td><strong>Zona</strong></td><td>Palermo · Belgrano</td><td>Palermo · Belgrano · Núñez · Recoleta</td><td>CABA completa + GBA Norte</td></tr>
+          <tr><td><strong>Vets activos (proyectado 6M)</strong></td><td>15–25</td><td>40–60</td><td>100–150</td></tr>
+          <tr><td><strong>Descargas acumuladas (6M)</strong></td><td>1.200–2.400</td><td>3.600–5.400</td><td>12.000–21.000</td></tr>
+          <tr><td><strong>Consultas completadas (6M)</strong></td><td>120–240</td><td>360–600</td><td>1.500–2.700</td></tr>
+          <tr><td><strong>CAC estimado</strong></td><td>USD 9–12</td><td>USD 9–12</td><td>USD 9–12</td></tr>
+          <tr><td><strong>Objetivo</strong></td><td>Validar el modelo</td><td>Consolidar la zona</td><td>Liderar el mercado</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:11px;color:var(--gw-gray-soft);margin-top:14px;font-weight:500;">* Los tres escenarios parten de la base de ~100 veterinarios pre-registrados, lo que reduce el costo y tiempo de activación inicial.</p>
+    <svg style="position:absolute;bottom:24px;right:32px;" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48.42 48.46" fill="none">
+  <path d="M0 0.00770994L0 48.4608L48.4223 48.4493L48.4107 0L0 0.00770994ZM43.5766 4.66837L9.00136 17.4515L20.3966 22.4976L4.83028 37.4395L4.85726 4.86497L43.5766 4.66837ZM43.5496 43.4687H11.2565L11.2719 43.4609L26.0326 27.9524L31.0788 39.3477L43.7154 4.811L43.5496 43.4687Z" fill="#FF0F7B"/>
+</svg>
+    <div class="slide-num">10</div>
+  </div>
+
+  <!-- ===== SLIDE 11 — CONCIENTIZACIÓN ===== -->
+  <div class="slide slide-content">
+    <div class="content-header">
+      <h2>Campaña de Concientización</h2>
+      <span class="ch-sub">Salud preventiva de mascotas</span>
+    </div>
+    <div class="two-col" style="align-items:start; gap:32px;">
+      <div>
+        <div class="section-eyebrow">Concepto Central</div>
+        <div style="font-size:20px; font-weight:800; color:var(--gw-black); margin-bottom:16px; line-height:1.3;">"Tu mascota no puede decirte que le duele algo"</div>
+        <p style="font-size:13px; color:var(--gw-gray-text); line-height:1.7; font-weight:500; margin-bottom:20px;">Muchos tutores no llevan a sus mascotas al veterinario regularmente, no porque no los quieran, sino porque es incómodo: traslado, espera, estrés del animal. <strong>HappyPaws elimina exactamente esa fricción.</strong></p>
+        <div class="divider"></div>
+        <div style="font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--gw-fucsia); margin-bottom:12px;">Formatos sugeridos</div>
+        <div class="insight-list">
+          <div class="insight-item"><div class="insight-dot"></div><span><strong>Reel 15-30s:</strong> Situación cotidiana de mascota que "no dice nada pero algo le pasa".</span></div>
+          <div class="insight-item"><div class="insight-dot"></div><span><strong>Carrusel educativo:</strong> "5 señales de que tu mascota necesita una consulta".</span></div>
+          <div class="insight-item"><div class="insight-dot"></div><span><strong>Historia interactiva:</strong> "¿Cuánto hace que no revisaste a tu gato/perro?"</span></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--gw-fucsia); margin-bottom:12px;">Objetivo doble</div>
+        <div class="kpi-card" style="margin-bottom:14px;">
+          <div class="kpi-label">Awareness</div>
+          <div class="kpi-value" style="font-size:18px; line-height:1.3;">Generar conexión emocional con la marca HappyPaws</div>
+        </div>
+        <div class="kpi-card light" style="margin-bottom:20px;">
+          <div class="kpi-label">Conversión</div>
+          <div class="kpi-value" style="color:var(--gw-fucsia); font-size:18px; line-height:1.3;">Derivar tráfico a descarga de la app o registro en landing</div>
+        </div>
+        <div class="investor-card">
+          <h4>Mensaje central</h4>
+          <p>"La mejor atención veterinaria es la que no requiere que salgas de casa. Agendá en minutos. Un veterinario llega a tu puerta."</p>
+        </div>
+      </div>
+    </div>
+    <svg style="position:absolute;bottom:24px;right:32px;" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48.42 48.46" fill="none">
+  <path d="M0 0.00770994L0 48.4608L48.4223 48.4493L48.4107 0L0 0.00770994ZM43.5766 4.66837L9.00136 17.4515L20.3966 22.4976L4.83028 37.4395L4.85726 4.86497L43.5766 4.66837ZM43.5496 43.4687H11.2565L11.2719 43.4609L26.0326 27.9524L31.0788 39.3477L43.7154 4.811L43.5496 43.4687Z" fill="#FF0F7B"/>
+</svg>
+    <div class="slide-num">11</div>
+  </div>
+
+  <!-- ===== SLIDE 12 — MÉTRICAS CLAVE ===== -->
+  <div class="slide slide-content gray-bg">
+    <div class="content-header">
+      <h2>Métricas Clave a Monitorear</h2>
+      <span class="ch-sub">KPIs de performance · Los 3 escenarios</span>
+    </div>
+    <div class="kpi-grid cols-3" style="margin-bottom:22px;">
+      <div class="kpi-card">
+        <div class="kpi-label">CAC objetivo</div>
+        <div class="kpi-value">USD 9–12</div>
+        <div class="kpi-sub">Costo de adquisición de cliente en los 3 escenarios</div>
+      </div>
+      <div class="kpi-card light">
+        <div class="kpi-label">Retención objetivo (30 días)</div>
+        <div class="kpi-value" style="color:var(--gw-fucsia);">+30%</div>
+        <div class="kpi-sub">Tutores que vuelven a usar la app al mes siguiente</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">NPS objetivo</div>
+        <div class="kpi-value">+50</div>
+        <div class="kpi-sub">Post-consulta, tanto en tutores como en veterinarios</div>
+      </div>
+    </div>
+    <div class="two-col" style="gap:20px;">
+      <div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gw-fucsia);margin-bottom:12px;">Métricas de adquisición</div>
+        <div class="insight-list">
+          <div class="insight-item"><div class="insight-dot"></div><span><strong>CPL (Costo por Lead):</strong> objetivo USD 8–12. Se mide en Meta Ads y Google Search.</span></div>
+          <div class="insight-item"><div class="insight-dot"></div><span><strong>CAC real:</strong> se calcula dividiendo la inversión mensual por los usuarios que completan su primera consulta.</span></div>
+          <div class="insight-item"><div class="insight-dot"></div><span><strong>Tasa de conversión Lead → Consulta:</strong> objetivo mínimo 40% para validar el funnel.</span></div>
+          <div class="insight-item"><div class="insight-dot"></div><span><strong>Costo por descarga:</strong> benchmark de referencia para optimizar creativos y segmentación.</span></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gw-fucsia);margin-bottom:12px;">Métricas de retención y calidad</div>
+        <div class="insight-list">
+          <div class="insight-item"><div class="insight-dot"></div><span><strong>Retención a 30 días:</strong> objetivo +30% de tutores que vuelven a usar la app.</span></div>
+          <div class="insight-item"><div class="insight-dot"></div><span><strong>NPS post-consulta:</strong> encuesta automática en la app. Objetivo: NPS > 50 tanto en tutores como en veterinarios.</span></div>
+          <div class="insight-item"><div class="insight-dot"></div><span><strong>Vets con 3+ consultas al mes:</strong> indicador de que la plataforma genera valor real para el profesional.</span></div>
+          <div class="insight-item"><div class="insight-dot"></div><span><strong>% consultas derivadas a tratamiento:</strong> el 73% es el benchmark del modelo financiero.</span></div>
+        </div>
+      </div>
+    </div>
+    <svg style="position:absolute;bottom:24px;right:32px;" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48.42 48.46" fill="none">
+      <path d="M0 0.00770994L0 48.4608L48.4223 48.4493L48.4107 0L0 0.00770994ZM43.5766 4.66837L9.00136 17.4515L20.3966 22.4976L4.83028 37.4395L4.85726 4.86497L43.5766 4.66837ZM43.5496 43.4687H11.2565L11.2719 43.4609L26.0326 27.9524L31.0788 39.3477L43.7154 4.811L43.5496 43.4687Z" fill="#FF0F7B"/>
+    </svg>
+    <div class="slide-num">12</div>
+  </div>
+
+  <!-- ===== SLIDE 13 — PMF ===== -->
+  <div class="slide slide-content">
+    <div class="content-header">
+      <h2>Mes de Testeo — Product-Market Fit</h2>
+      <span class="ch-sub">Entender antes de escalar</span>
+    </div>
+    <div class="section-eyebrow" style="margin-bottom:8px;">Métricas clave a medir</div>
+    <div class="pmf-grid" style="margin-bottom:24px;">
+      <div class="pmf-card"><div class="pmf-metric">+60%</div><div class="pmf-label">Tasa de registro completado</div><div class="pmf-desc">Tutores que finalizan el proceso de registro</div></div>
+      <div class="pmf-card"><div class="pmf-metric">+40%</div><div class="pmf-label">Primera consulta agendada</div><div class="pmf-desc">De los registros, cuántos reservan dentro de los 7 días</div></div>
+      <div class="pmf-card"><div class="pmf-metric">+50</div><div class="pmf-label">NPS tutores</div><div class="pmf-desc">Net Promoter Score post-consulta</div></div>
+      <div class="pmf-card"><div class="pmf-metric">+50</div><div class="pmf-label">NPS veterinarios</div><div class="pmf-desc">Satisfacción del profesional con la plataforma</div></div>
+      <div class="pmf-card"><div class="pmf-metric">+30%</div><div class="pmf-label">Retención 30 días</div><div class="pmf-desc">Tutores que vuelven a usar la app al mes siguiente</div></div>
+      <div class="pmf-card"><div class="pmf-metric">+70%</div><div class="pmf-label">Vets con 3+ consultas</div><div class="pmf-desc">Del total activo, que hayan completado al menos 3 turnos</div></div>
+    </div>
+    <div class="two-col" style="gap:20px;">
+      <div class="investor-card">
+        <h4>Herramientas de medición</h4>
+        <p>Firebase Analytics · Hotjar / Microsoft Clarity para comportamiento en app · Encuesta NPS automática post-consulta · Dashboard mensual en Looker Studio.</p>
+      </div>
+      <div class="investor-card">
+        <h4>Preguntas que el testeo debe responder</h4>
+        <p>¿Los tutores completan el flujo de reserva sin abandonar? ¿Los veterinarios aceptan turnos en tiempo y forma? ¿Qué tipo de consulta es la más frecuente? ¿Cuántos usuarios vuelven?</p>
+      </div>
+    </div>
+    <svg style="position:absolute;bottom:24px;right:32px;" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48.42 48.46" fill="none">
+  <path d="M0 0.00770994L0 48.4608L48.4223 48.4493L48.4107 0L0 0.00770994ZM43.5766 4.66837L9.00136 17.4515L20.3966 22.4976L4.83028 37.4395L4.85726 4.86497L43.5766 4.66837ZM43.5496 43.4687H11.2565L11.2719 43.4609L26.0326 27.9524L31.0788 39.3477L43.7154 4.811L43.5496 43.4687Z" fill="#FF0F7B"/>
+</svg>
+    <div class="slide-num">13</div>
+  </div>
+
+  <!-- ===== SLIDE 14 — PROYECCIÓN 6 MESES ===== -->
+  <div class="slide slide-content">
+    <div class="content-header">
+      <h2>Resultados Esperados a 6 Meses</h2>
+      <span class="ch-sub">Métricas objetivo por escenario · Inversión mensual sostenida 6 meses</span>
+    </div>
+    <div class="three-col" style="gap:18px; align-items:start;">
+
+      <!-- E1 -->
+      <div style="background:var(--gw-gray-bg);border-radius:14px;overflow:hidden;border:2px solid #e8e8e8;">
+        <div style="background:var(--gw-gray-text);padding:16px 20px;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,0.6);text-transform:uppercase;margin-bottom:4px;">🧪 Escenario 1</div>
+          <div style="font-size:16px;font-weight:800;color:white;">Testeo PMF</div>
+          <div style="font-size:26px;font-weight:900;color:white;margin-top:2px;">USD 1.500<span style="font-size:13px;font-weight:500;opacity:0.7;">/mes</span></div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.55);margin-top:2px;">Palermo · Belgrano · 6 meses</div>
+        </div>
+        <div style="padding:18px 20px;">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #ddd;">
+              <span style="font-size:11px;color:var(--gw-gray-soft);font-weight:500;">Vets activos</span>
+              <span style="font-size:12px;font-weight:800;color:var(--gw-gray-text);">8–15</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #ddd;">
+              <span style="font-size:11px;color:var(--gw-gray-soft);font-weight:500;">Descargas acumuladas</span>
+              <span style="font-size:12px;font-weight:800;color:var(--gw-gray-text);">750–1.000</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #ddd;">
+              <span style="font-size:11px;color:var(--gw-gray-soft);font-weight:500;">Consultas completadas</span>
+              <span style="font-size:12px;font-weight:800;color:var(--gw-gray-text);">90–180</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #ddd;">
+              <span style="font-size:11px;color:var(--gw-gray-soft);font-weight:500;">CAC estimado</span>
+              <span style="font-size:12px;font-weight:800;color:var(--gw-gray-text);">USD 9–12</span>
+            </div>
+          </div>
+          <div style="margin-top:14px;background:white;border-radius:8px;padding:10px 12px;border-left:3px solid var(--gw-gray-text);">
+            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gw-gray-soft);margin-bottom:4px;">Objetivo</div>
+            <div style="font-size:12px;font-weight:600;color:var(--gw-gray-text);">Validar el modelo y entender el product-market fit antes de escalar.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E2 -->
+      <div style="background:var(--gw-gray-bg);border-radius:14px;overflow:hidden;border:2px solid var(--gw-fucsia);">
+        <div style="background:var(--gw-fucsia);padding:16px 20px;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,0.65);text-transform:uppercase;margin-bottom:4px;">🚀 Escenario 2</div>
+          <div style="font-size:16px;font-weight:800;color:white;">Lanzamiento Zona</div>
+          <div style="font-size:26px;font-weight:900;color:white;margin-top:2px;">USD 2.500<span style="font-size:13px;font-weight:500;opacity:0.7;">/mes</span></div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.65);margin-top:2px;">Palermo · Belgrano · Núñez · Recoleta · 6 meses</div>
+        </div>
+        <div style="padding:18px 20px;">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #ddd;">
+              <span style="font-size:11px;color:var(--gw-gray-soft);font-weight:500;">Vets activos</span>
+              <span style="font-size:12px;font-weight:800;color:var(--gw-fucsia);">15–25</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #ddd;">
+              <span style="font-size:11px;color:var(--gw-gray-soft);font-weight:500;">Descargas acumuladas</span>
+              <span style="font-size:12px;font-weight:800;color:var(--gw-fucsia);">1.250–1.660</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #ddd;">
+              <span style="font-size:11px;color:var(--gw-gray-soft);font-weight:500;">Consultas completadas</span>
+              <span style="font-size:12px;font-weight:800;color:var(--gw-fucsia);">180–300</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #ddd;">
+              <span style="font-size:11px;color:var(--gw-gray-soft);font-weight:500;">CAC estimado</span>
+              <span style="font-size:12px;font-weight:800;color:var(--gw-fucsia);">USD 9–12</span>
+            </div>
+          </div>
+          <div style="margin-top:14px;background:white;border-radius:8px;padding:10px 12px;border-left:3px solid var(--gw-fucsia);">
+            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gw-fucsia);margin-bottom:4px;">Objetivo</div>
+            <div style="font-size:12px;font-weight:600;color:var(--gw-gray-text);">Consolidar presencia en la zona y construir una comunidad activa de vets y tutores.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E3 -->
+      <div style="background:var(--gw-gray-bg);border-radius:14px;overflow:hidden;border:2px solid #e8e8e8;">
+        <div style="background:var(--gw-fucsia-dark);padding:16px 20px;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,0.6);text-transform:uppercase;margin-bottom:4px;">⚡ Escenario 3</div>
+          <div style="font-size:16px;font-weight:800;color:white;">Expansión CABA</div>
+          <div style="font-size:26px;font-weight:900;color:white;margin-top:2px;">USD 5.000<span style="font-size:13px;font-weight:500;opacity:0.7;">/mes</span></div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.55);margin-top:2px;">CABA completa + GBA Norte · 6 meses</div>
+        </div>
+        <div style="padding:18px 20px;">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #ddd;">
+              <span style="font-size:11px;color:var(--gw-gray-soft);font-weight:500;">Vets activos</span>
+              <span style="font-size:12px;font-weight:800;color:var(--gw-fucsia-dark);">25–45</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #ddd;">
+              <span style="font-size:11px;color:var(--gw-gray-soft);font-weight:500;">Descargas acumuladas</span>
+              <span style="font-size:12px;font-weight:800;color:var(--gw-fucsia-dark);">2.500–3.330</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #ddd;">
+              <span style="font-size:11px;color:var(--gw-gray-soft);font-weight:500;">Consultas completadas</span>
+              <span style="font-size:12px;font-weight:800;color:var(--gw-fucsia-dark);">360–600</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #ddd;">
+              <span style="font-size:11px;color:var(--gw-gray-soft);font-weight:500;">CAC estimado</span>
+              <span style="font-size:12px;font-weight:800;color:var(--gw-fucsia-dark);">USD 9–12</span>
+            </div>
+          </div>
+          <div style="margin-top:14px;background:white;border-radius:8px;padding:10px 12px;border-left:3px solid var(--gw-fucsia-dark);">
+            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gw-fucsia-dark);margin-bottom:4px;">Objetivo</div>
+            <div style="font-size:12px;font-weight:600;color:var(--gw-gray-text);">Liderar el mercado de atención veterinaria a domicilio en Buenos Aires.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <p style="font-size:11px;color:var(--gw-gray-soft);margin-top:14px;font-weight:500;">* Métricas estimadas en base a inversión mensual sostenida durante 6 meses. Los escenarios son independientes entre sí — se elige uno según capacidad de inversión.</p>
+    <svg style="position:absolute;bottom:24px;right:32px;" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48.42 48.46" fill="none">
+  <path d="M0 0.00770994L0 48.4608L48.4223 48.4493L48.4107 0L0 0.00770994ZM43.5766 4.66837L9.00136 17.4515L20.3966 22.4976L4.83028 37.4395L4.85726 4.86497L43.5766 4.66837ZM43.5496 43.4687H11.2565L11.2719 43.4609L26.0326 27.9524L31.0788 39.3477L43.7154 4.811L43.5496 43.4687Z" fill="#FF0F7B"/>
+</svg>
+    <div class="slide-num">14</div>
+  </div>
+
+  <!-- ===== SLIDE 15 — CIERRE ===== -->
+  <div class="slide slide-closing">
+    <svg class="deco-right" viewBox="0 0 220 360" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <polygon points="220,0 220,360 80,360 160,0" fill="rgba(255,255,255,0.07)"/>
+      <polygon points="220,0 220,360 130,360 200,0" fill="rgba(255,255,255,0.1)"/>
+      <polygon points="220,0 220,360 175,360 220,50" fill="rgba(255,255,255,0.18)"/>
+    </svg>
+    <h2>HappyPaws<br>va a dominar<br>el mercado.</h2>
+    <p style="margin-top:16px;">El producto está. La demanda existe. El equipo de Growthing lo va a hacer crecer.</p>
+    <svg style="position:absolute;bottom:24px;right:32px;" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48.42 48.46" fill="none">
+  <path d="M0 0.00770994L0 48.4608L48.4223 48.4493L48.4107 0L0 0.00770994ZM43.5766 4.66837L9.00136 17.4515L20.3966 22.4976L4.83028 37.4395L4.85726 4.86497L43.5766 4.66837ZM43.5496 43.4687H11.2565L11.2719 43.4609L26.0326 27.9524L31.0788 39.3477L43.7154 4.811L43.5496 43.4687Z" fill="white"/>
+</svg>
+    <div class="slide-num">15</div>
+  </div>
+
+</div>
+</body>
+</html>
